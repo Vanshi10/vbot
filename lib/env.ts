@@ -1,20 +1,24 @@
-const required = ["AUTH_SECRET", "POSTGRES_URL", "GROQ_API_KEY"] as const;
-
-type RequiredEnv = (typeof required)[number];
-
-function validateEnv(): Record<RequiredEnv, string> {
-  const missing = required.filter((key) => !process.env[key]);
-
-  if (missing.length > 0) {
+function get(key: string): string {
+  const value = process.env[key];
+  if (!value) {
     throw new Error(
-      `Missing required environment variables: ${missing.join(", ")}\n` +
+      `Missing required environment variable: ${key}\n` +
         "Copy .env.example to .env.local and fill in the values."
     );
   }
-
-  return Object.fromEntries(
-    required.map((key) => [key, process.env[key] as string])
-  ) as Record<RequiredEnv, string>;
+  return value;
 }
 
-export const env = validateEnv();
+// Lazy getters — values are only read (and validated) when first accessed
+// at request time, not at module import / build time.
+export const env = {
+  get AUTH_SECRET() {
+    return get("AUTH_SECRET");
+  },
+  get GROQ_API_KEY() {
+    return get("GROQ_API_KEY");
+  },
+  get POSTGRES_URL() {
+    return get("POSTGRES_URL");
+  },
+};
