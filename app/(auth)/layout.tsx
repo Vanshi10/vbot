@@ -37,7 +37,7 @@ export default function AuthLayout({
           Built by
           <a
             className="font-medium text-muted-foreground transition-colors hover:text-foreground"
-            href="https://github.com/vanshikajuneja-eth"
+            href="https://github.com/Vanshi10"
             rel="noopener noreferrer"
             target="_blank"
           >

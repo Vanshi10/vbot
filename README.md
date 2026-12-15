@@ -2,7 +2,7 @@
 
 > A fast, open-source AI chat assistant built with Next.js, Groq, and the AI SDK.
 
-Built by **[Vanshika Juneja](https://github.com/vanshikajuneja-eth)** · Powered by [Groq](https://groq.com)
+Built by **[Vanshika Juneja](https://github.com/Vanshi10)** · Powered by [Groq](https://groq.com)
 
 ---
 
@@ -43,7 +43,7 @@ Built by **[Vanshika Juneja](https://github.com/vanshikajuneja-eth)** · Powered
 1. Clone the repo:
 
 ```bash
-git clone https://github.com/vanshikajuneja-eth/vbot.git
+git clone https://github.com/Vanshi10/vbot.git
 cd vbot
 ```
 
@@ -73,7 +73,7 @@ App runs at [http://localhost:3000](http://localhost:3000).
 
 ## Deploy to Vercel
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/vanshikajuneja-eth/vbot)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/Vanshi10/vbot)
 
 Set the five environment variables above in your Vercel project settings before deploying.
 
@@ -99,4 +99,4 @@ Built by [Vanshika Juneja](https://portfolio-v-neon.vercel.app/) — Technology,
 
 ## License
 
-MIT © [Vanshika Juneja](https://github.com/vanshikajuneja-eth)
+MIT © [Vanshika Juneja](https://github.com/Vanshi10)

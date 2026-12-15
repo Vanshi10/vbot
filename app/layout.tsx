@@ -7,12 +7,12 @@ import "./globals.css";
 import { SessionProvider } from "next-auth/react";
 
 export const metadata: Metadata = {
-  authors: [{ name: "Vanshika Juneja", url: "https://github.com/vanshikajuneja-eth" }],
+  authors: [{ name: "Vanshika Juneja", url: "https://github.com/Vanshi10" }],
   creator: "Vanshika Juneja",
   description:
     "vbot — a fast, open-source AI chat assistant built with Next.js, Groq, and the AI SDK. Supports multi-model switching, artifacts, and persistent chat history.",
   keywords: ["AI", "chatbot", "Groq", "Next.js", "vbot", "Vanshika Juneja"],
-  metadataBase: new URL("https://github.com/vanshikajuneja-eth/vbot"),
+  metadataBase: new URL("https://github.com/Vanshi10/vbot"),
   title: { default: "vbot", template: "%s | vbot" },
 };
 
