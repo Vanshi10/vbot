@@ -1,0 +1,34 @@
+import { groq } from "@ai-sdk/groq";
+import { customProvider } from "ai";
+import { isTestEnvironment } from "../constants";
+import { titleModel } from "./models";
+
+export const myProvider = isTestEnvironment
+  ? (() => {
+      const {
+        chatModel,
+        titleModel: mockTitleModel,
+      } = require("./models.mock");
+      return customProvider({
+        languageModels: {
+          "chat-model": chatModel,
+          "title-model": mockTitleModel,
+        },
+      });
+    })()
+  : null;
+
+export function getLanguageModel(modelId: string) {
+  if (isTestEnvironment && myProvider) {
+    return myProvider.languageModel(modelId);
+  }
+
+  return groq(modelId);
+}
+
+export function getTitleModel() {
+  if (isTestEnvironment && myProvider) {
+    return myProvider.languageModel("title-model");
+  }
+  return groq(titleModel.id);
+}
