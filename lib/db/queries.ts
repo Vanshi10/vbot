@@ -57,6 +57,41 @@ export async function createUser(email: string, password: string) {
   }
 }
 
+export async function upsertGoogleUser({
+  email,
+  name,
+  image,
+}: {
+  email: string;
+  name?: string | null;
+  image?: string | null;
+}) {
+  try {
+    const existing = await db
+      .select({ email: user.email, id: user.id })
+      .from(user)
+      .where(eq(user.email, email))
+      .limit(1);
+
+    if (existing.length > 0) {
+      const [updated] = await db
+        .update(user)
+        .set({ emailVerified: true, image: image ?? null, name: name ?? null, updatedAt: new Date() })
+        .where(eq(user.email, email))
+        .returning({ email: user.email, id: user.id });
+      return updated;
+    }
+
+    const [created] = await db
+      .insert(user)
+      .values({ email, emailVerified: true, image, name })
+      .returning({ email: user.email, id: user.id });
+    return created;
+  } catch (error) {
+    throw new ChatbotError("bad_request:database", { cause: error });
+  }
+}
+
 export async function createGuestUser() {
   const email = `guest-${Date.now()}`;
   const password = generateHashedPassword(generateUUID());

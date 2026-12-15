@@ -2,8 +2,9 @@ import { compare } from "bcrypt-ts";
 import NextAuth, { type DefaultSession } from "next-auth";
 import type { DefaultJWT } from "next-auth/jwt";
 import Credentials from "next-auth/providers/credentials";
+import Google from "next-auth/providers/google";
 import { DUMMY_PASSWORD } from "@/lib/constants";
-import { createGuestUser, getUser } from "@/lib/db/queries";
+import { createGuestUser, getUser, upsertGoogleUser } from "@/lib/db/queries";
 import { authConfig } from "./auth.config";
 
 export type UserType = "guest" | "regular";
@@ -38,10 +39,23 @@ export const {
 } = NextAuth({
   ...authConfig,
   callbacks: {
-    jwt({ token, user }) {
+    async jwt({ token, user, account }) {
       if (user) {
         token.id = user.id as string;
-        token.type = user.type;
+        token.type = (user.type as UserType) ?? "regular";
+      }
+
+      // For Google OAuth: upsert the user in our DB and store the DB id in the token
+      if (account?.provider === "google" && token.email) {
+        const dbUser = await upsertGoogleUser({
+          email: token.email,
+          image: token.picture as string | undefined,
+          name: token.name,
+        });
+        if (dbUser) {
+          token.id = dbUser.id;
+          token.type = "regular";
+        }
       }
 
       return token;
@@ -56,6 +70,10 @@ export const {
     },
   },
   providers: [
+    Google({
+      clientId: process.env.GOOGLE_CLIENT_ID ?? "",
+      clientSecret: process.env.GOOGLE_CLIENT_SECRET ?? "",
+    }),
     Credentials({
       async authorize(credentials) {
         const email = String(credentials.email ?? "");

@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
 import { useActionState, useEffect, useState } from "react";
 import { AuthForm } from "@/components/chat/auth-form";
+import { GoogleSignInButton } from "@/components/chat/google-sign-in-button";
 import { SubmitButton } from "@/components/chat/submit-button";
 import { toast } from "@/components/chat/toast";
 import { type RegisterActionState, register } from "../actions";
@@ -35,8 +36,7 @@ export default function Page() {
     } else if (state.status === "success") {
       toast({ description: "Account created!", type: "success" });
       setIsSuccessful(true);
-      updateSession();
-      router.refresh();
+      updateSession().then(() => router.push("/"));
     }
   }, [state.status]);
 
@@ -61,6 +61,14 @@ export default function Page() {
           </Link>
         </p>
       </AuthForm>
+
+      <div className="flex items-center gap-3">
+        <div className="h-px flex-1 bg-border/50" />
+        <span className="text-[11px] text-muted-foreground/60">or</span>
+        <div className="h-px flex-1 bg-border/50" />
+      </div>
+
+      <GoogleSignInButton />
     </>
   );
 }
