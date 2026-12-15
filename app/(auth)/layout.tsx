@@ -37,11 +37,11 @@ export default function AuthLayout({
           Built by
           <a
             className="font-medium text-muted-foreground transition-colors hover:text-foreground"
-            href="https://github.com/gunjitarora"
+            href="https://github.com/vanshikajuneja-eth"
             rel="noopener noreferrer"
             target="_blank"
           >
-            Gunjit Arora
+            Vanshika Juneja
           </a>
         </div>
         <div className="flex-1 pt-4">
