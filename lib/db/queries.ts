@@ -16,6 +16,7 @@ import { drizzle } from "drizzle-orm/postgres-js";
 import postgres from "postgres";
 import type { ArtifactKind } from "@/components/chat/artifact";
 import type { VisibilityType } from "@/components/chat/visibility-selector";
+import { env } from "../env";
 import { ChatbotError } from "../errors";
 import { generateUUID } from "../utils";
 import {
@@ -33,7 +34,7 @@ import {
 } from "./schema";
 import { generateHashedPassword } from "./utils";
 
-const client = postgres(process.env.POSTGRES_URL ?? "");
+const client = postgres(env.POSTGRES_URL);
 const db = drizzle(client);
 
 export async function getUser(email: string): Promise<User[]> {
